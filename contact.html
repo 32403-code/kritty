@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ติดต่อ | นภัส ศรีสุวรรณ</title><script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet"></head><body data-page="contact" class="bg-slate-900 text-slate-200 font-sans antialiased"><div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 pt-14">
+  <h1 class="font-head text-3xl md:text-4xl text-white">ติดต่อฉัน</h1>
+  <div class="mt-10 grid md:grid-cols-2 gap-10">
+    <div>
+      <ul class="space-y-4">
+        <li class="flex gap-4"><span class="text-2xl">✉️</span><div><p class="text-sm text-slate-400">อีเมล</p><p class="text-white">napat.portfolio@example.com</p></div></li>
+        <li class="flex gap-4"><span class="text-2xl">📞</span><div><p class="text-sm text-slate-400">โทรศัพท์</p><p class="text-white">081-234-5678</p></div></li>
+        <li class="flex gap-4"><span class="text-2xl">💬</span><div><p class="text-sm text-slate-400">Line</p><p class="text-white">@napat.s</p></div></li>
+        <li class="flex gap-4"><span class="text-2xl">📷</span><div><p class="text-sm text-slate-400">Instagram</p><p class="text-white">@napat.builds</p></div></li>
+      </ul>
+      <!-- เปลี่ยนเป็นรูป QR Code Line ของคุณ: images/qr-line.png -->
+      <img src="https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=600&q=80" alt="QR Code Line" class="mt-8 w-40 aspect-square object-cover rounded-xl border border-slate-700">
+      <p class="text-sm text-slate-400 mt-2">สแกนเพื่อเพิ่มเพื่อนใน Line</p>
+    </div>
+    <form id="form" class="bg-slate-800 border border-slate-700 rounded-2xl p-6 space-y-4">
+      <div><label for="n" class="block text-sm mb-1">ชื่อ</label><input id="n" required class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2 focus:outline-none focus:border-amber-300"></div>
+      <div><label for="e" class="block text-sm mb-1">อีเมล</label><input id="e" type="email" required class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2 focus:outline-none focus:border-amber-300"></div>
+      <div><label for="m" class="block text-sm mb-1">ข้อความ</label><textarea id="m" rows="5" required class="w-full rounded-lg bg-slate-900 border border-slate-600 px-3 py-2 focus:outline-none focus:border-amber-300"></textarea></div>
+      <button class="w-full py-3 rounded-lg bg-amber-300 text-slate-900 font-semibold hover:bg-amber-400">ส่งข้อความ</button>
+      <p id="ok" class="hidden text-sm text-emerald-400">ส่งข้อความแล้ว ขอบคุณที่ติดต่อมา</p>
+    </form>
+  </div>
+</main>
+<div id="footer"></div><script src="layout.js"></script>
+<script>
+// ตัวอย่างเท่านั้น: ยังไม่ได้ส่งข้อมูลไปเซิร์ฟเวอร์ — หากต้องการใช้งานจริง ให้เชื่อมกับ Formspree / Google Forms
+document.getElementById('form').onsubmit = e => { e.preventDefault(); e.target.reset(); document.getElementById('ok').classList.remove('hidden'); };
+</script></body></html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ผลงาน | นภัส ศรีสุวรรณ</title><script src="https://cdn.tailwindcss.com"></script><link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet"></head><body data-page="projects" class="bg-slate-900 text-slate-200 font-sans antialiased"><div id="nav"></div>
+<main class="max-w-6xl mx-auto px-4 pt-14">
+  <h1 class="font-head text-3xl md:text-4xl text-white">ผลงานและโครงงาน</h1>
+  <div id="filters" class="mt-6 flex flex-wrap gap-2"></div>
+  <div id="grid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</main>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/80 p-4 overflow-y-auto" role="dialog" aria-modal="true">
+  <div class="max-w-3xl mx-auto my-8 bg-slate-800 rounded-2xl overflow-hidden border border-slate-700">
+    <!-- รูปใน Modal จะใช้รูปเดียวกับการ์ด (ดูที่ตัวแปร projects ด้านล่าง) -->
+    <img id="mImg" src="" alt="" class="w-full aspect-video object-cover">
+    <div class="p-6">
+      <div class="flex justify-between gap-4"><h2 id="mTitle" class="font-head text-2xl text-white"></h2><button id="mClose" class="text-slate-400 hover:text-white text-2xl leading-none" aria-label="ปิด">✕</button></div>
+      <p id="mTag" class="text-amber-300 text-sm mt-1"></p>
+      <p id="mDesc" class="mt-4 leading-relaxed text-slate-300"></p>
+    </div>
+  </div>
+</div>
+<div id="footer"></div><script src="layout.js"></script>
+<script>
+const U = 'https://images.unsplash.com/photo-';
+// แก้ข้อมูลผลงานที่นี่ — เปลี่ยน img เป็น 'images/ชื่อไฟล์.jpg' ของคุณได้เลย
+const projects = [
+  { t: 'เครื่องกรองน้ำจากเปลือกกล้วย', c: 'วิชาการ', img: U+'1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80', local: 'images/project1.jpg', d: 'ทดลองใช้ถ่านจากเปลือกกล้วยกรองโลหะหนักในน้ำ เปรียบเทียบ 5 สูตร พบว่าสูตรที่ 3 ลดตะกั่วได้ 78% ได้เหรียญทองการประกวดโครงงานวิทยาศาสตร์ระดับภาค' },
+  { t: 'ระบบแจ้งเตือนฝุ่น PM2.5', c: 'วิชาการ', img: U+'1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=80', local: 'images/project2.jpg', d: 'ใช้เซนเซอร์ร่วมกับ Arduino ส่งค่าฝุ่นขึ้นหน้าเว็บ แจ้งครูพละให้งดกิจกรรมกลางแจ้งเมื่อค่าเกินเกณฑ์ ใช้งานจริงในโรงเรียนมา 1 ภาคเรียน' },
+  { t: 'สื่อการสอนคณิตศาสตร์ ป.4', c: 'กิจกรรม/สร้างสรรค์', img: U+'1513258496099-48168024aec0?auto=format&fit=crop&w=1000&q=80', local: 'images/project3.jpg', d: 'ออกแบบบอร์ดเกมฝึกการคูณและสอนน้องที่โรงเรียนใกล้เคียง 8 สัปดาห์ คะแนนสอบของน้องเพิ่มเฉลี่ย 14%' },
+  { t: 'เว็บไซต์ชมรมคอมพิวเตอร์', c: 'วิชาการ', img: U+'1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80', local: 'images/project4.jpg', d: 'ออกแบบและพัฒนาเว็บไซต์รับสมัครสมาชิกและแสดงผลงานชมรม ด้วย HTML, CSS และ JavaScript มีผู้เข้าชมกว่า 2,000 ครั้ง' },
+  { t: 'หนังสือภาพ "นิทานริมคลอง"', c: 'กิจกรรม/สร้างสรรค์', img: U+'1456513080510-7bf3a84b82f1?auto=format&fit=crop&w=1000&q=80', local: 'images/project5.jpg', d: 'รวบรวมเรื่องเล่าจากผู้สูงอายุในชุมชน เขียนและวาดภาพประกอบ พิมพ์แจกห้องสมุดโรงเรียน 100 เล่ม' },
+  { t: 'ทีม Hackathon เยาวชน', c: 'กิจกรรม/สร้างสรรค์', img: U+'1531482615713-2afd69097998?auto=format&fit=crop&w=1000&q=80', local: 'images/project6.jpg', d: 'ทีม 4 คน สร้างต้นแบบแอปจัดการขยะในโรงอาหารภายใน 24 ชั่วโมง ได้รองชนะเลิศอันดับ 1' }
+];
+const cats = ['ทั้งหมด', 'วิชาการ', 'กิจกรรม/สร้างสรรค์'];
+const grid = document.getElementById('grid'), modal = document.getElementById('modal');
+
+function render(cat) {
+  grid.innerHTML = projects.map((p, i) => (cat === 'ทั้งหมด' || p.c === cat) ? `
+    <article class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden flex flex-col">
+      <!-- เปลี่ยนเป็นรูปปกผลงานของคุณ: ${p.local} -->
+      <img src="${p.img}" alt="${p.t}" class="aspect-video w-full object-cover">
+      <div class="p-5 flex flex-col flex-1">
+        <p class="text-xs text-amber-300">${p.c}</p>
+        <h3 class="font-head text-white mt-1">${p.t}</h3>
+        <button data-i="${i}" class="mt-auto pt-4 text-left text-sm text-slate-300 hover:text-amber-300">ดูรายละเอียด</button>
+      </div>
+    </article>` : '').join('');
+  document.querySelectorAll('#filters button').forEach(b => {
+    const on = b.textContent === cat;
+    b.className = 'px-4 py-2 rounded-full text-sm border ' + (on ? 'bg-amber-300 text-slate-900 border-amber-300 font-semibold' : 'border-slate-600 text-slate-300 hover:bg-slate-800');
+  });
+}
+document.getElementById('filters').innerHTML = cats.map(c => `<button>${c}</button>`).join('');
+document.getElementById('filters').onclick = e => { if (e.target.tagName === 'BUTTON') render(e.target.textContent); };
+grid.onclick = e => {
+  const i = e.target.dataset.i; if (i === undefined) return;
+  const p = projects[i];
+  mImg.src = p.img; mImg.alt = p.t; mTitle.textContent = p.t; mTag.textContent = p.c; mDesc.textContent = p.d;
+  modal.classList.remove('hidden'); document.body.style.overflow = 'hidden';
+};
+const close = () => { modal.classList.add('hidden'); document.body.style.overflow = ''; };
+mClose.onclick = close;
+modal.onclick = e => { if (e.target === modal) close(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+render('ทั้งหมด');
+</script>
+</body></html>
